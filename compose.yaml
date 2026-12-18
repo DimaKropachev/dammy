@@ -1,0 +1,38 @@
+name: printly
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: printly
+      POSTGRES_DB: printly
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U printly -d printly"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://printly:${DB_PASSWORD}@db:5432/printly?sslmode=disable
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD}
+      PICKUP: ${PICKUP:-Новосибирск, ул. Ленина, 10}
+      COURIER_RUB: ${COURIER_RUB:-350}
+      MANAGER_EMAIL: ${MANAGER_EMAIL:-}
+      MANAGER_PASSWORD: ${MANAGER_PASSWORD:-}
+      EXOLVE_TOKEN: ${EXOLVE_TOKEN:-}
+      EXOLVE_NUMBER: ${EXOLVE_NUMBER:-}
+      DEMO_SMS: ${DEMO_SMS:-false}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+    ports:
+      - "127.0.0.1:${PORT:-38172}:8080"
+    restart: unless-stopped
+volumes:
+  pgdata:

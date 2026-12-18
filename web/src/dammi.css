@@ -1,0 +1,276 @@
+.brand {
+  color: var(--wine);
+  letter-spacing: 0.025em;
+  gap: 12px;
+}
+.brand img {
+  width: 53px;
+  aspect-ratio: 1;
+  border-radius: 20%;
+}
+.brand span {
+  display: grid;
+  font-size: 23px;
+  line-height: 1.15;
+  font-weight: 800;
+  text-align: left;
+}
+.brand small {
+  color: #93632c;
+  font-size: 9px;
+  letter-spacing: 0.29em;
+  margin-top: 3px;
+}
+.bar {
+  gap: clamp(22px, 3vw, 56px);
+  height: 92px;
+}
+.bar nav {
+  gap: clamp(16px, 2vw, 38px);
+}
+.hero {
+  background: linear-gradient(112deg, #f9efe2 5%, #f8e9d8 46%, #f4dbbf);
+}
+.heroart {
+  width: 61%;
+  mask-image: linear-gradient(to right, transparent, #000 22%);
+  object-position: 55%;
+}
+.pitch {
+  padding: 3% 4.5%;
+}
+.pitch h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #361d1d;
+  letter-spacing: -0.043em;
+  font-size: clamp(42px, 4.55vw, 69px);
+  font-weight: 400;
+  line-height: 1.01;
+}
+.pitch h1 em {
+  color: var(--wine);
+  font-weight: 400;
+}
+.pitch p {
+  margin: 1em 0 1.4em;
+  font-size: clamp(15px, 1.22vw, 18px);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  color: #875527;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.eyebrow:before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: #ae7937;
+}
+.primary,
+.basket {
+  border-radius: 11px;
+}
+.runs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.runs button {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 0;
+}
+.runs button[aria-pressed="true"] {
+  background: var(--wine);
+  color: white;
+  border-color: transparent;
+}
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.bonus-card {
+  background:
+    radial-gradient(circle at 85% 0%, #92283a, transparent 58%),
+    linear-gradient(125deg, #481017, #72182c);
+  color: #fff3dd;
+  border-radius: 20px;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+}
+.bonus-card h2 {
+  color: #f9d487;
+  font-size: 42px;
+}
+.bonus-card:after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -30px;
+  width: 160px;
+  height: 160px;
+  transform: rotate(22deg);
+  border: 1px solid #e8ba6e77;
+  outline: 1px solid #e8ba6e77;
+  outline-offset: 12px;
+}
+.reward,
+.unread {
+  background: #fcf4e8;
+  padding: 15px;
+  border-radius: 13px;
+}
+.reward small {
+  color: #744524;
+}
+.unread {
+  color: var(--wine);
+}
+.loading img {
+  width: 88px;
+}
+.dock {
+  display: none;
+}
+@media (min-width: 1031px) and (max-width: 1290px) {
+  .bar nav button:last-child {
+    display: none;
+  }
+  .actions {
+    gap: 16px;
+  }
+  .bar {
+    gap: 24px;
+  }
+}
+@media (max-width: 1030px) {
+  .bar {
+    height: 78px;
+  }
+  .heroart {
+    mask-image:
+      linear-gradient(to right, transparent, #000 21%),
+      linear-gradient(transparent, black 10%);
+    mask-composite: intersect;
+    height: 100%;
+    width: 59%;
+  }
+  .pitch h1 {
+    font-size: 4.7vw;
+  }
+  .pitch {
+    padding-block: 26px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    gap: 13px;
+  }
+  .brand img {
+    width: 43px;
+  }
+  .brand span {
+    font-size: 19px;
+  }
+  .brand small {
+    font-size: 8px;
+  }
+  .brand {
+    gap: 8px;
+  }
+}
+@media (max-width: 650px) {
+  .heroart {
+    height: auto;
+    width: 100%;
+    mask-image: linear-gradient(transparent, black 16%);
+    margin-top: -20px;
+  }
+  .pitch {
+    padding: 24px 6% 20px;
+    max-width: 100%;
+  }
+  .pitch h1 {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+  .pitch p {
+    margin: 12px 0 18px;
+    font-size: 14px;
+  }
+  .bar {
+    height: 70px;
+  }
+  .actions > button[aria-label="Войти"],
+  .actions > button[aria-label="Профиль"],
+  .actions > button[aria-label="Управление"] {
+    display: none;
+  }
+  .actions .mobile {
+    display: flex;
+  }
+  .dock {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    background: #fff;
+    z-index: 4;
+    justify-content: space-around;
+    box-shadow: 0 -4px 24px #4c292412;
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  }
+  .dock button {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--wine);
+  }
+  .dock svg {
+    width: 21px;
+    height: 21px;
+  }
+  .dock button[aria-label] {
+    display: flex;
+  }
+  footer {
+    padding-bottom: 105px;
+  }
+  [role="status"] {
+    bottom: 90px;
+  }
+  .actions {
+    gap: 15px;
+  }
+  .hero {
+    background: #f9ebdb;
+  }
+}
+@media (max-width: 370px) {
+  .actions {
+    gap: 10px;
+  }
+  .brand img {
+    width: 36px;
+  }
+  .brand span {
+    font-size: 17px;
+  }
+  .brand small {
+    font-size: 7px;
+  }
+}

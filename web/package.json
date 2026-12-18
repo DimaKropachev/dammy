@@ -1,0 +1,23 @@
+{
+  "name": "printly",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "@playwright/test": "^1.57.0",
+    "prettier": "^3.7.4"
+  }
+}

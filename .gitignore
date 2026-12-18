@@ -1,0 +1,13 @@
+.local/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.zip
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+*.exe
+*.log
