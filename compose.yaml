@@ -33,6 +33,12 @@ services:
       SECURE_COOKIE: ${SECURE_COOKIE:-false}
     ports:
       - "127.0.0.1:${PORT:-38172}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/start"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     restart: unless-stopped
 volumes:
   pgdata:

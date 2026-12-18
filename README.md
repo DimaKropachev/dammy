@@ -30,12 +30,14 @@ Get-Content .local/admin.key
 
 ## Docker Compose
 
-Для отдельного развёртывания установите Docker с Compose и скопируйте `.env.example` в `.env`. Укажите длинные уникальные значения `DB_PASSWORD` (латинские буквы и цифры для URL) и `ADMIN_PASSWORD`, рабочие `ADMIN_EMAIL`, `PICKUP` и `COURIER_RUB`. Если локальный запуск уже работает, укажите другой `PORT`. Выполните
+Для отдельного развёртывания достаточно Docker с Compose. Контейнеры самостоятельно собирают React, Go и запускают PostgreSQL. Скопируйте `.env.example` в `.env`. Укажите длинные уникальные значения `DB_PASSWORD` (латинские буквы и цифры для URL) и `ADMIN_PASSWORD`, рабочие `ADMIN_EMAIL`, `PICKUP` и `COURIER_RUB`. Если задан `MANAGER_EMAIL`, заполните также `MANAGER_PASSWORD`. Пароли сотрудников должны содержать минимум 8 символов и максимум 72 байта. Если локальный запуск уже работает, укажите другой `PORT`. Выполните
 
 ```sh
-docker compose up --build -d
-docker compose logs -f app
+docker compose up --build -d --wait
+docker compose ps
 ```
+
+Откройте [127.0.0.1:38172](http://127.0.0.1:38172) (или порт из `PORT`). Для входа сотрудников используйте данные из `.env`. Команда с `--wait` ожидает готовности базы данных и HTTP API. Если запуск завершился ошибкой, выполните `docker compose logs --tail 50 app db`. При первой сборке требуется доступ Docker к реестрам образов, npm и Go. Загрузка Go-модулей повторяется при временном сбое сети.
 
 База Postgres 17 в Docker использует отдельный том `pgdata`. В нём нет данных из локального запуска. Для остановки без удаления тома используйте `docker compose down`. Файл `.env` читает Compose. Для запуска Go без скрипта передайте системные переменные `DATABASE_URL` (строка подключения PostgreSQL), `ADMIN_EMAIL`, `ADMIN_PASSWORD`, при необходимости `ADDR`, `PICKUP`, `COURIER_RUB`, `WEB_DIR` и `SECURE_COOKIE`. Соберите интерфейс и запустите сервер
 

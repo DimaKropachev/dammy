@@ -8,7 +8,11 @@ RUN npm run build
 FROM golang:1.26-alpine AS server
 WORKDIR /src
 COPY go.mod go.sum ./
-RUN go mod download
+# Retry transient DNS and network failures before failing the build.
+RUN for attempt in 1 2 3; do \
+      go mod download && exit 0; \
+      if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 5))"; fi; \
+    done; exit 1
 COPY cmd ./cmd
 COPY internal ./internal
 RUN go test ./... && CGO_ENABLED=0 go build -trimpath -o /printly ./cmd/server

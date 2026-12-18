@@ -54,12 +54,12 @@ func main() {
 	}
 	if email := os.Getenv("MANAGER_EMAIL"); email != "" {
 		if err = svc.BootstrapRole(ctx, usecase.Credentials{Email: email, Password: os.Getenv("MANAGER_PASSWORD"), Name: "Менеджер"}, "manager"); err != nil {
-			log.Fatal(err)
+			log.Fatalf("MANAGER_EMAIL / MANAGER_PASSWORD: %v", err)
 		}
 	}
 	if email := os.Getenv("ADMIN_EMAIL"); email != "" {
 		if err = svc.Bootstrap(ctx, usecase.Credentials{Email: email, Password: os.Getenv("ADMIN_PASSWORD"), Name: "Администратор"}); err != nil {
-			log.Fatal(err)
+			log.Fatalf("ADMIN_EMAIL / ADMIN_PASSWORD: %v", err)
 		}
 	}
 	server := http.Server{
